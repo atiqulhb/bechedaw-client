@@ -4,7 +4,8 @@
 
 - **Live URL:** `https://your-live-client-url.example` *(replace after deployment)*
 - **API Base URL:** `https://your-live-server-url.example/api` *(replace after deployment)*
-- **Server Repository:** `https://github.com/your-username/bechedaw-server` *(replace after pushing)*
+- **Client Repository:** `https://github.com/atiqulhb/bechedaw-client`
+- **Server Repository:** `https://github.com/atiqulhb/bechedaw-server`
 
 ## Key Features
 
