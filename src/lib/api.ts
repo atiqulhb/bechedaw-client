@@ -1,6 +1,6 @@
 import type { FieldError } from "./types";
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api").replace(/\/+$/, "");
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050/api").replace(/\/+$/, "");
 
 /** Turns an API-relative path (e.g. "/admin/orders/abc") into an absolute URL. */
 export function resolveApiUrl(path: string): string {

@@ -38,7 +38,7 @@ Default seed credentials configured in `server/.env.example`:
 Copy `.env.example` to `.env.local` and configure:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
+NEXT_PUBLIC_API_URL=http://localhost:5050/api
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 
 BETTER_AUTH_URL=http://localhost:3000

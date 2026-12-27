@@ -136,6 +136,6 @@ export function isValidImageUrl(value: string): boolean {
 export function absoluteUrl(url?: string | null): string {
   if (!url) return "";
   if (/^https?:\/\//i.test(url)) return url;
-  const base = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api").replace(/\/api\/?$/, "");
+  const base = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050/api").replace(/\/api\/?$/, "");
   return `${base}${url.startsWith("/") ? "" : "/"}${url}`;
 }
