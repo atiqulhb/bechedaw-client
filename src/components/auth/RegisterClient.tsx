@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { LogoMark } from "@/components/brand/Logo";
 import { useAppSession, useToast } from "@/components/providers";
+import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Feedback";
@@ -58,6 +59,7 @@ export function RegisterClient() {
   const [accountType, setAccountType] = useState<AccountType>(initialType);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [image, setImage] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -84,6 +86,9 @@ export function RegisterClient() {
     if (name.trim().length < 2) nextErrors.name = "Enter your full name (at least 2 characters).";
     if (!email.trim()) nextErrors.email = "Enter your email address.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) nextErrors.email = "Enter a valid email address.";
+    if (image.trim() && !/^https?:\/\/\S+$/i.test(image.trim())) {
+      nextErrors.image = "Enter a valid photo URL starting with http:// or https://, or leave it blank.";
+    }
     if (password.length < 8) nextErrors.password = "Password must be at least 8 characters.";
     else if (!/[A-Z]/.test(password) || !/[a-z]/.test(password)) {
       nextErrors.password = "Include at least one uppercase and one lowercase letter.";
@@ -105,6 +110,7 @@ export function RegisterClient() {
       const result = await authClient.signUp.email({
         name: name.trim(),
         email: email.trim().toLowerCase(),
+        image: image.trim() || undefined,
         password,
         role: accountType,
       } as Parameters<typeof authClient.signUp.email>[0]);
@@ -245,6 +251,35 @@ export function RegisterClient() {
                     maxLength={150}
                     invalid={Boolean(errors.email)}
                   />
+                </Field>
+
+                <Field
+                  label="Profile photo URL (optional)"
+                  htmlFor="register-image"
+                  error={errors.image}
+                  hint="Paste a link to a square photo (https://…). You can upload or change it later in Profile settings."
+                >
+                  <div className="flex items-center gap-3">
+                    <Avatar
+                      name={name.trim() || "New member"}
+                      src={image.trim() && /^https?:\/\/\S+$/i.test(image.trim()) ? image.trim() : null}
+                      size="lg"
+                    />
+                    <Input
+                      id="register-image"
+                      type="url"
+                      inputMode="url"
+                      autoComplete="url"
+                      value={image}
+                      onChange={(event) => {
+                        setImage(event.target.value);
+                        setErrors((current) => ({ ...current, image: undefined, form: undefined }));
+                      }}
+                      placeholder="https://example.com/your-photo.jpg"
+                      maxLength={600}
+                      invalid={Boolean(errors.image)}
+                    />
+                  </div>
                 </Field>
 
                 <div className="grid gap-4 sm:grid-cols-2">
